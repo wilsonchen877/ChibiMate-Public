@@ -1,0 +1,37 @@
+{
+  "name": "chibimate",
+  "private": true,
+  "version": "3.0.0",
+  "description": "ChibiMate - Phoebe-style 2D Jelly Physics Desktop Pet & Interactive Live Wallpaper App",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "node scripts/run-tests.mjs",
+    "i18n:split": "node scripts/split-i18n-phrases.mjs",
+    "build": "tsc -b && vite build && powershell -ExecutionPolicy Bypass -File ./clean_android_builds.ps1",
+    "build:android": "npm run build && npx cap copy android && powershell -ExecutionPolicy Bypass -File ./build_android.ps1",
+    "clean:android": "powershell -ExecutionPolicy Bypass -File ./clean_android_builds.ps1",
+    "preview": "vite preview",
+    "cap:sync": "npx cap copy android"
+  },
+  "dependencies": {
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/browser": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@supabase/supabase-js": "^2.109.0",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "~5.6.2",
+    "vite": "^5.4.10"
+  }
+}
