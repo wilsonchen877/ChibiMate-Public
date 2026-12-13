@@ -32,3 +32,40 @@ React 18 + TypeScript + Vite + Tailwind CSS · Capacitor 6 + Android 原生橋�
 - **Questify Mochi** — AI 兒童數學個人化學習（家長端＋學生端）
 
 GitHub：https://github.com/wilsonchen877
+
+---
+
+# 🍡 ChibiMate — AI Anime Jelly Desktop Pet & Pomodoro Study Companion
+
+A companion app combining a **2D jelly-physics desktop pet**, **AI character summoning** (turn one image into your own chibi character with personality lines), a **lock-screen-accurate Pomodoro timer with white-noise study ambience**, and an **Android live wallpaper / cross-app floating pet** — designed, built, and shipped to closed testing solo by me.
+
+▶️ **[16-second promo video: chibimate-promo.mp4](./chibimate-promo.mp4)** — watch this first to see what it looks like.
+
+## Core Features
+
+- 🎨 **AI Magic Summoning**: Upload one image; automatic background removal generates a chibi character with 4 expressions and custom dialogue (Gemini proxied securely through Supabase Edge Functions — zero API keys on the client)
+- 🍅 **Pomodoro Study Companion**: Accurate countdown even on the lock screen / in the background, rain & campfire white noise, fish-treat rewards for completed focus sessions
+- 📱 **Native Android Integration**: Live wallpaper, cross-app floating pet, Google Play Billing in-app purchases & subscriptions
+- ☁️ **Cloud Saves**: Google sign-in, Supabase Auth / Postgres RLS cross-device backup
+- 🌐 **12-language** localization
+
+## Tech Stack
+
+React 18 + TypeScript + Vite + Tailwind CSS · Capacitor 6 + native Android bridge (Kotlin/Java) · Supabase (Auth / Postgres RLS / Storage / Edge Functions) · Google Play Billing v8 · AdMob
+
+## Source Guide
+
+| Folder | Contents |
+|---|---|
+| [`Part1_WebAndBackend_88files/`](./Part1_WebAndBackend_88files) | Web frontend (src/), Supabase backend (migrations, Edge Functions), full README & deployment guide |
+| [`Part2_Android_47files/android/`](./Part2_Android_47files/android) | Native Android project (live wallpaper, floating pet, Billing) |
+
+> This public edition has all API keys, signing files, and personal credentials removed. To self-deploy, follow the environment-variable instructions in the Part 1 README and fill in your own settings.
+
+## Other Works by the Author
+
+- **AquaBalance Pro** — Pool water testing app (test-strip scanning + dosing prescriptions), live on Google Play: https://play.google.com/store/apps/details?id=com.aquabalance.aquabalance_pro
+- **UniCourse Planner** — Course-planning website for transfer students: https://unicourseplanner.com
+- **Questify Mochi** — AI-powered personalized math learning for kids (parent + student apps)
+
+GitHub: https://github.com/wilsonchen877
