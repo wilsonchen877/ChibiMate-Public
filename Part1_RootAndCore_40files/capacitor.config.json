@@ -1,0 +1,27 @@
+{
+  "appId": "com.wilson.chibimate",
+  "appName": "ChibiMate",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#090d16",
+    "adjustMarginsForEdgeToEdge": "disable"
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DARK",
+      "backgroundColor": "#00000000"
+    },
+    "SystemBars": {
+      "insetsHandling": "disable",
+      "style": "DARK",
+      "hidden": true
+    },
+    "EdgeToEdge": {
+      "backgroundColor": "#00000000"
+    }
+  }
+}
