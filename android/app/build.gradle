@@ -1,0 +1,203 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 預設使用 Google 官方 AdMob 測試 ID；正式版請透過根目錄 .env 注入
+def envAdmobAppId = "ca-app-pub-3940256099942544~3347511713"
+def envAdmobRewardedAdUnitId = "ca-app-pub-3940256099942544/5224354917"
+def envAdmobInterstitialAdUnitId = "ca-app-pub-3940256099942544/1033173712"
+def envAdmobBannerAdUnitId = "ca-app-pub-3940256099942544/6300978111"
+def envAdmobRewardedInterstitialAdUnitId = "ca-app-pub-3940256099942544/5354046379"
+def rootEnvFile = file("../../.env")
+if (rootEnvFile.exists()) {
+    rootEnvFile.eachLine { line ->
+        def trimmed = line.trim()
+        if (!trimmed.startsWith("#") && trimmed.contains("=")) {
+            def idx = trimmed.indexOf("=")
+            def k = trimmed.substring(0, idx).trim()
+            def v = trimmed.substring(idx + 1).trim().replaceAll('^["\']|["\']
+
+android {
+    namespace "com.wilson.chibimate"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.wilson.chibimate"
+        minSdk 24
+        targetSdk 36
+        versionCode 52
+        versionName "5.0.1"
+
+        manifestPlaceholders = [
+            admobAppId: envAdmobAppId,
+            admobRewardedAdUnitId: envAdmobRewardedAdUnitId,
+            admobInterstitialAdUnitId: envAdmobInterstitialAdUnitId,
+            admobBannerAdUnitId: envAdmobBannerAdUnitId,
+            admobRewardedInterstitialAdUnitId: envAdmobRewardedInterstitialAdUnitId
+        ]
+    }
+
+    buildFeatures {
+        resValues true
+    }
+
+    signingConfigs {
+        release {
+            def keystorePropertiesFile = rootProject.file("key.properties")
+            if (keystorePropertiesFile.exists()) {
+                def keystoreProperties = new Properties()
+                keystorePropertiesFile.withInputStream { stream ->
+                    keystoreProperties.load(stream)
+                }
+                storeFile file(keystoreProperties.getProperty("storeFile", "chibimate-release.keystore"))
+                storePassword keystoreProperties.getProperty("storePassword", "")
+                keyAlias keystoreProperties.getProperty("keyAlias", "chibimate")
+                keyPassword keystoreProperties.getProperty("keyPassword", "")
+                v1SigningEnabled true
+                v2SigningEnabled true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += "DebugProbesKt.bin"
+        }
+    }
+}
+
+configurations.all {
+    resolutionStrategy {
+        force 'com.android.billingclient:billing:8.0.0'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7'
+    implementation 'androidx.savedstate:savedstate:1.2.1'
+    implementation 'androidx.browser:browser:1.8.0'
+    implementation 'com.google.android.gms:play-services-auth:21.2.0'
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
+    implementation 'com.android.billingclient:billing:8.0.0'
+}
+, '')
+            if (k == "VITE_ADMOB_APP_ID" && !v.isEmpty()) {
+                envAdmobAppId = v
+            } else if (k == "VITE_ADMOB_REWARDED_AD_UNIT_ID" && !v.isEmpty()) {
+                envAdmobRewardedAdUnitId = v
+            } else if (k == "VITE_ADMOB_INTERSTITIAL_AD_UNIT_ID" && !v.isEmpty()) {
+                envAdmobInterstitialAdUnitId = v
+            } else if (k == "VITE_ADMOB_BANNER_AD_UNIT_ID" && !v.isEmpty()) {
+                envAdmobBannerAdUnitId = v
+            } else if (k == "VITE_ADMOB_REWARDED_INTERSTITIAL_AD_UNIT_ID" && !v.isEmpty()) {
+                envAdmobRewardedInterstitialAdUnitId = v
+            }
+        }
+    }
+}
+
+android {
+    namespace "com.wilson.chibimate"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.wilson.chibimate"
+        minSdk 24
+        targetSdk 36
+        versionCode 52
+        versionName "5.0.1"
+
+        manifestPlaceholders = [
+            admobAppId: envAdmobAppId,
+            admobRewardedAdUnitId: envAdmobRewardedAdUnitId,
+            admobInterstitialAdUnitId: envAdmobInterstitialAdUnitId,
+            admobBannerAdUnitId: envAdmobBannerAdUnitId,
+            admobRewardedInterstitialAdUnitId: envAdmobRewardedInterstitialAdUnitId
+        ]
+    }
+
+    buildFeatures {
+        resValues true
+    }
+
+    signingConfigs {
+        release {
+            def keystorePropertiesFile = rootProject.file("key.properties")
+            if (keystorePropertiesFile.exists()) {
+                def keystoreProperties = new Properties()
+                keystorePropertiesFile.withInputStream { stream ->
+                    keystoreProperties.load(stream)
+                }
+                storeFile file(keystoreProperties.getProperty("storeFile", "chibimate-release.keystore"))
+                storePassword keystoreProperties.getProperty("storePassword", "")
+                keyAlias keystoreProperties.getProperty("keyAlias", "chibimate")
+                keyPassword keystoreProperties.getProperty("keyPassword", "")
+                v1SigningEnabled true
+                v2SigningEnabled true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += "DebugProbesKt.bin"
+        }
+    }
+}
+
+configurations.all {
+    resolutionStrategy {
+        force 'com.android.billingclient:billing:8.0.0'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7'
+    implementation 'androidx.savedstate:savedstate:1.2.1'
+    implementation 'androidx.browser:browser:1.8.0'
+    implementation 'com.google.android.gms:play-services-auth:21.2.0'
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
+    implementation 'com.android.billingclient:billing:8.0.0'
+}

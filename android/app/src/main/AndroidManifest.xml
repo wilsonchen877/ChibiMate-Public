@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- 💎 Google Play Billing 內購與訂閱權限 + 🎬 Google AdMob 廣告識別碼權限 -->
+    <uses-permission android:name="com.android.vending.BILLING" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+
+    <!-- 👑 VIP 跨 App 桌面懸浮隨行與前景常駐服務權限 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- 支援免費互動式動態桌布 -->
+    <uses-feature
+        android:name="android.software.live_wallpaper"
+        android:required="false" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/AppTheme"
+        android:hardwareAccelerated="true"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:enableOnBackInvokedCallback="true"
+        android:allowBackup="false">
+
+        <!-- 🎬 Google AdMob APPLICATION_ID（正式版 App ID: ca-app-pub-3940256099942544~3347511713） -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="@string/admob_app_id" />
+
+        <activity
+            android:name="com.wilson.chibimate.MainActivity"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:launchMode="singleTask"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- 🌐 Google OAuth 系統瀏覽器保底回跳 Deep Link (chibimate://auth-callback) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="chibimate"
+                    android:host="auth-callback" />
+            </intent-filter>
+        </activity>
+
+        <!-- 🆓 免費功能：互動式手機動態桌布服務 (ChibiWallpaperService) -->
+        <service
+            android:name=".ChibiWallpaperService"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_WALLPAPER"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/wallpaper" />
+        </service>
+
+        <!-- 👑 Mochi VIP 專屬：跨 App 桌面懸浮隨行服務 (FloatingPetService) -->
+        <service
+            android:name=".FloatingPetService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Interactive cross-app overlay desktop companion pet" />
+        </service>
+
+        <!-- 🍅 番茄鐘背景／鎖屏倒數完成系統通知接收器 -->
+        <receiver
+            android:name=".FocusAlarmReceiver"
+            android:exported="false" />
+
+        <!-- 🛡️ 安全加固：強制移除第三方套件可能夾帶的未用 FileProvider / BrowserActionsFileProvider 與未用 WorkManager 前景服務 -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            tools:node="remove" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            tools:node="remove" />
+        <provider
+            android:name="androidx.browser.browseractions.BrowserActionsFileProvider"
+            android:authorities="${applicationId}.image_provider"
+            android:exported="false"
+            tools:node="remove" />
+    </application>
+</manifest>

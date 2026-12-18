@@ -1,0 +1,5 @@
+# Copy to android/key.properties for local release signing (NEVER commit android/key.properties or *.keystore)
+storeFile=chibimate-release.keystore
+storePassword=CHANGE_ME
+keyAlias=chibimate
+keyPassword=CHANGE_ME
